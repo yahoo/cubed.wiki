@@ -1,0 +1,17 @@
+# Usage
+After Cubed has been successfully booted, you will be able to see a welcome page: ![welcome page](https://github.com/yahoo/cubed/blob/main/src/main/resources/static/img/doc-front-page.png)
+
+This page is supposed to list all the data marts and funnel marts, and it is filtered by the "Deployed" status by default. If here has saved marts listed, you can click into each mart to view the details. Or you can create a new data mart or a new funnel mart by clicking the plus button on the left navigation bar.
+
+After clicking the plus button to create a new data mart or a funnel mart, you will be prompted to select a schema. After selecting the schema you are going to work on, you will be directed to the data mart or funnel mart creation page: ![creation_page](https://github.com/yahoo/cubed/blob/main/src/main/resources/static/img/doc-creation-page.png)
+
+You can find a tooltip button next to each key feature. You can learn the usage of each feature by reading the information provided.
+
+# Data Mart & Funnel Mart
+Cubed supports the creation and management of data marts and funnel marts. The data mart is a subset of the data warehouse and is usually oriented to a specific business line or team. A data mart can be created by slicing and dicing on the source data to break it down into smaller and more manageable parts. To be more specific, an analyst can apply filters (e.g. sector equals to “sports”, country equals to “us”, etc.), project a subset of dimensions (e.g. she may only be interested in studying the customers’ gender, age, and location), and construct multiple metrics (e.g. the sum of purchase amount) to define a data mart on Cubed.![define a data mart on Cubed](https://github.com/zhtpandog/pics/blob/main/datamart-def-sharpen-1.png)
+
+When a data mart is deployed for regular loading and becomes available in mainstream BI tools, the analyst will be able to interactively work with the predefined dimensions and metrics to perform data analysis. Cubed uses Apache Druid as its analytics store because of its high performance on OLAP queries.
+
+Cubed also allows analysts to create data marts specific to funnel analysis, and we call such data marts “funnel mart”. It’s very difficult to perform funnel analysis on large datasets. When the number of steps goes up, the query can take very long to run. In Cubed, an analyst can predefine a set of user interaction points using predicates represented by SQL filters, and connect these points to represent user journeys. This defines a funnel mart. Cubed tracks the unique user identifications (e.g. cookies) in the data source to calculate the number of distinct users landing on each point. This calculation is fast and scalable with the integration of the Hive Funnel UDF and Apache DataSketches.![funnel mart](https://github.com/zhtpandog/pics/blob/main/funnelmart-def-1.png)
+
+When a funnel mart is deployed for regular loading and becomes available in mainstream BI tools, the analyst will be able to perform data analysis on demand by dragging and dropping dimensions and funnel steps on the BI tool. The analyst can visualize the big picture of user journeys (by using a Sankey chart or similar visualization), or drill down into each individual funnel to learn more about their conversion rates.![conversion rates](https://github.com/zhtpandog/pics/blob/main/sankey_chart-1.png)
