@@ -12,7 +12,7 @@ There are multiple ways to customly implement in-transit encryption and authenti
 ##### In-transit Encryption via Istio
 [Istio](https://istio.io/latest/docs/concepts/what-is-istio/) makes it easy to create a network of deployed services with load balancing, service-to-service authentication, monitoring, and more, with few or no code changes in service code. You add Istio support to services by deploying a special sidecar proxy throughout your environment that intercepts all network communication between microservices, then configure and manage Istio using its control plane functionality.  
 
-In Verizon Media, we run Cubed on [Kubernetes](https://kubernetes.io/) with Istio to achieve in-transit encryption. It introduced no change to the Cubed core code base.  
+In Yahoo, we run Cubed on [Kubernetes](https://kubernetes.io/) with Istio to achieve in-transit encryption. It introduced no change to the Cubed core code base.  
 
 ##### Authentication via Pac4j
 [Pac4j](https://www.pac4j.org/) is a Java security engine can be used to protect web applications and web services. Cubed uses the [SparkJava](https://sparkjava.com/) web application microframework, and it can make use of the [spark-pac4j](https://github.com/pac4j/spark-pac4j). The `spark-pac4j` project is an easy and powerful security library for Sparkjava web applications and web services which supports authentication and authorization, but also logout and advanced features like session fixation and CSRF protection.  
